@@ -38,6 +38,28 @@ class Quiz : ProgressPrintable {
         var total: Int = 10
         var answered: Int = 3
     }
+    fun printQuiz() {
+        question1.let {
+            println(it.questionText)
+            println(it.answer)
+            println(it.difficulty)
+        }
+        println()
+
+        question2.let {
+            println(it.questionText)
+            println(it.answer)
+            println(it.difficulty)
+        }
+        println()
+
+        question3.let {
+            println(it.questionText)
+            println(it.answer)
+            println(it.difficulty)
+        }
+        println()
+    }
 }
 
 //val Quiz.StudentProgress.progressText: String
@@ -45,6 +67,7 @@ class Quiz : ProgressPrintable {
 
 
 fun main() {
+    val quiz = Quiz().apply { printQuiz() }
     Quiz().printProgressBar()
     //println(Quiz.progressText)
 //    println(question1.answer)
