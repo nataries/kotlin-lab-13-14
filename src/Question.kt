@@ -4,8 +4,21 @@ data class Question<T>(
     val difficulty: Difficulty
 )
 enum class Difficulty {EASY, MEDIUM, HARD}
+interface ProgressPrintable {
+    val progressText: String
+    fun printProgressBar()
+}
 
-class Quiz {
+class Quiz : ProgressPrintable {
+    override val progressText: String
+        get() = "${answered} of ${total} answered"
+
+    override fun printProgressBar() {
+        repeat(Quiz.answered) { print("▓") }
+        repeat(Quiz.total - Quiz.answered) { print("▓") }
+        println()
+        println(progressText)
+    }
     val question1 = Question<String>(
         "Речка спятила с ума - По домам пошла сама. ___",
         "водопровод",
@@ -26,17 +39,13 @@ class Quiz {
         var answered: Int = 3
     }
 }
-val Quiz.StudentProgress.progressText: String
-    get() = "${answered} of ${total} answered"
 
-fun Quiz.StudentProgress.printProgressBar() {
-    repeat(Quiz.answered) { print("▓") }
-    repeat(Quiz.total - Quiz.answered) { print("▓") }
-    println()
-    println(Quiz.progressText)
-}
+//val Quiz.StudentProgress.progressText: String
+//    get() = "${answered} of ${total} answered"
+
+
 fun main() {
-    Quiz.printProgressBar()
+    Quiz().printProgressBar()
     //println(Quiz.progressText)
 //    println(question1.answer)
 //    println(question2.answer)
