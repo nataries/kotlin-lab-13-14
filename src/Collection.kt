@@ -4,7 +4,24 @@ val solarSystem = rockPlanets + gasPlanets
 val newSolarSystem = arrayOf("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto")
 
 fun main() {
-    val solarSystem = mutableListOf("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
+    val solarSystem = mutableSetOf(
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+    )
+    println(solarSystem.size)
+    solarSystem.add("Pluto")
+    solarSystem.remove("Pluto")
+    println(solarSystem.size)
+    println(solarSystem.contains("Pluto"))
+
+
+    //val solarSystem = mutableListOf("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
 //    solarSystem.add("Pluto")
 //    solarSystem.add(3, "Theia")
 //    solarSystem[3] = "Future Moon"
@@ -13,8 +30,8 @@ fun main() {
 //    solarSystem.removeAt(9)
 //    solarSystem.remove("Future Moon")
 
-    println(solarSystem.contains("Pluto"))
-    println("Future Moon" in solarSystem)
+//    println(solarSystem.contains("Pluto"))
+//    println("Future Moon" in solarSystem)
 
 //    val solarSystem = listOf("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
 //    for (planet in solarSystem) {
