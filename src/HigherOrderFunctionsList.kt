@@ -50,10 +50,17 @@ val cookies = listOf(
 )
 
 fun main() {
-    val totalPrice = cookies.fold(0.0) { total, cookie ->
-        total + cookie.price
+    val alphabeticeMenu = cookies.sortedBy { it.name }
+    println("Меню в алфавитном порядке:")
+    alphabeticeMenu.forEach {
+        println(it.name)
     }
-    println("Total price: $${totalPrice}")
+
+//    val totalPrice = cookies.fold(0.0) { total, cookie ->
+//        total + cookie.price
+//    }
+//    println("Total price: $${totalPrice}")
+
 //    val groupedMenu = cookies.groupBy { it.softBaked }
 //    val softBakedMenu = groupedMenu[true] ?: emptyList()
 //    val crunchyMenu = groupedMenu[false] ?: emptyList()
@@ -65,6 +72,7 @@ fun main() {
 //    crunchyMenu.forEach {
 //        println("${it.name} - $${it.price}")
 //    }
+
 //    val softBakedMenu = cookies.filter {
 //        it.softBaked
 //    }
@@ -72,6 +80,7 @@ fun main() {
 //    softBakedMenu.forEach {
 //        println("${it.name} - $${it.price}")
 //    }
+
 //    val fullMenu = cookies.map { "${it.name} - $${it.price}"}
 //    println("Полное меню")
 //    fullMenu.forEach {
