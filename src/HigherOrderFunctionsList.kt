@@ -60,7 +60,7 @@ fun main() {
 //        total + cookie.price
 //    }
 //    println("Total price: $${totalPrice}")
-
+//
 //    val groupedMenu = cookies.groupBy { it.softBaked }
 //    val softBakedMenu = groupedMenu[true] ?: emptyList()
 //    val crunchyMenu = groupedMenu[false] ?: emptyList()
